@@ -2,6 +2,13 @@
 import Header from '../components/Header.astro';
 import Footer from '@aegis-initiative/design-system/components/Footer.astro';
 import AegisWordmark from '@aegis-initiative/design-system/components/AegisWordmark.astro';
+import atxIndex from '../../public/atx-1/index.json';
+import atxTechniques from '../../public/atx-1/techniques.json';
+
+// Derived from the synced ATX-1 data (scripts/sync-atx.mjs) so the figures track atx-meta.json.
+const atxVersion = `v${atxIndex.version.split('.').slice(0, 2).join('.')}`;
+const atxTopLevel = atxTechniques.filter((t) => !t.id.includes('.')).length;
+const atxSubTechniques = atxTechniques.length - atxTopLevel;
 ---
 
 <!doctype html>
@@ -170,9 +177,9 @@ import AegisWordmark from '@aegis-initiative/design-system/components/AegisWordm
           <span class="signal-detail">Architecture to identity</span>
         </a>
         <a href="/threat-model/taxonomy/" class="signal-item">
-          <span class="signal-number">58</span>
+          <span class="signal-number">{atxTopLevel}</span>
           <span class="signal-label">Threat techniques</span>
-          <span class="signal-detail">ATX-1 v2.2 taxonomy</span>
+          <span class="signal-detail">ATX-1 {atxVersion} taxonomy</span>
         </a>
         <a href="/data/" class="signal-item">
           <span class="signal-number">10</span>
@@ -217,7 +224,7 @@ import AegisWordmark from '@aegis-initiative/design-system/components/AegisWordm
             <h3>Threat Model (ATM/ATX)</h3>
             <span class="domain-count">7 specs</span>
           </div>
-          <p>ATM-1 security analysis and ATX-1 technique taxonomy — 10 tactics, 58 techniques for agentic AI threats.</p>
+          <p>ATM-1 security analysis and ATX-1 technique taxonomy: 10 tactics, {atxTopLevel} techniques, and {atxSubTechniques} sub-techniques for agentic AI threats.</p>
         </a>
         <a href="/identity/" class="domain-card">
           <div class="domain-header">

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://aegis-platform.net/schemas/atx/v2/atx-technique.schema.json",
   "title": "ATX-1 Technique Definition",
-  "description": "JSON Schema for ATX-1 v2.3 (AEGIS Threat Matrix) technique definitions. Each technique represents a specific failure mechanism in which an AI agent acts outside its governance boundaries. v2.3 removes the severity field in alignment with MITRE ATT&CK and ATLAS conventions, which leave contextual scoring to the consumer.",
+  "description": "JSON Schema for ATX-1 v2.4 (AEGIS Threat Matrix) technique definitions. Each technique represents a specific failure mechanism in which an AI agent acts outside its governance boundaries. Since v2.3 the schema omits the severity field in alignment with MITRE ATT&CK and ATLAS conventions, which leave contextual scoring to the consumer.",
   "schema_version": "2.3",
   "type": "object",
   "required": ["id", "name", "tactic", "description", "root_cause", "aegis_mitigation"],
